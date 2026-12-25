@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Masthead } from "@/components/masthead";
-import { formatDate, tagIndex } from "@/lib/content";
+import { formatDate } from "@/lib/dates";
+import { tagIndex } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Tags", alternates: { canonical: "/tags/" } };
 

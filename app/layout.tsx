@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, Inter } from "next/font/google";
 import Link from "next/link";
@@ -11,7 +12,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { siteName: site.name, type: "website" },
+  // The preview a shared link gets when the page does not bring its own, such
+  // as an article's cover.
+  openGraph: {
+    siteName: site.name,
+    type: "website",
+    images: [{ url: "/images/og-default.png", width: 1200, height: 630, alt: site.name }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#062a27" };
@@ -23,6 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        {/* The feed, the way feed readers and the old site advertised it. React
+            lifts this into the head, on every page. */}
+        <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
         <header className="deep relative z-2">
           <div className="wrap flex flex-wrap items-center gap-x-6.5 gap-y-1 py-4 font-medium">
             <Link href="/" className="mr-auto py-2 font-head text-lg font-semibold">
@@ -48,8 +59,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 {label}
               </a>
             ))}
+            <a href="/feed.xml" className="py-2 hover:text-link">
+              RSS
+            </a>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

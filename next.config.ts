@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
       destination: "/images/matrix-factorization-recommender/furniture-homedecor-housewares.png",
       permanent: true,
     },
+    // The old resume page became the About page.
+    { source: "/jose-reyes-resume/", destination: "/about/", permanent: true },
+    // The old site spread its home page over /page2/ to /page8/; every post is
+    // on the one home page now.
+    ...Array.from({ length: 7 }, (_, index) => ({
+      source: `/page${index + 2}/`,
+      destination: "/",
+      permanent: true,
+    })),
   ],
   turbopack: {
     rules: {

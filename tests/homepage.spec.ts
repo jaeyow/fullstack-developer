@@ -11,6 +11,13 @@ const posts = readdirSync("content/posts")
 
 const LABEL = ".map-label.is-shown";
 
+// Only Vercel serves the analytics script; its absence here is not an error of the page.
+test.beforeEach(({ page }) =>
+  page.route("**/_vercel/insights/script.js", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: "" }),
+  ),
+);
+
 /** Opens the homepage. Links then report where they lead instead of going there. */
 async function open(page: Page, follow = false) {
   const errors: string[] = [];

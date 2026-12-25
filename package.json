@@ -11,12 +11,14 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint --max-warnings 0",
+    "test": "node scripts/test-search.mts",
     "check:site": "node scripts/check-site.mjs",
     "test:browser": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run build && npm run check:site"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:site"
   },
   "dependencies": {
     "@shikijs/rehype": "^4.8.2",
+    "@vercel/analytics": "^2.0.1",
     "gray-matter": "^4.0.3",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "hast-util-to-string": "^3.0.1",
@@ -45,5 +47,6 @@
     "parse5": "^8.1.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
-  }
+  },
+  "type": "module"
 }

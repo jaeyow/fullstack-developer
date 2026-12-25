@@ -11,6 +11,9 @@ export const nav = [
   { label: "ML projects", href: "/machine-learning-projects/" },
   { label: "Masters", href: "/master-of-data-science-coursework/" },
   { label: "Tags", href: "/tags/" },
+  { label: "Year", href: "/year-archive/" },
+  { label: "About", href: "/about/" },
+  { label: "Search", href: "/search/" },
 ];
 
 export const social = [
@@ -18,6 +21,19 @@ export const social = [
   { label: "Twitter", href: "https://twitter.com/JaeyowReyes" },
   { label: "GitHub", href: "https://github.com/jaeyow/fullstack-developer" },
 ];
+
+// The About page, from the old site's _config.yml.
+export const author = {
+  name: "Jose Reyes",
+  bio: "Machine Learning ★ AWS Community Builder ★ Master of Data Science student @ UNSW ★ Author, fullstackdeveloper.tips ★ Connect with Me!",
+  location: "Sydney, Australia",
+  avatar: "/images/img_6136-small.jpg",
+  cert: {
+    label: "AWS Community Builder",
+    url: "https://aws.amazon.com/developer/community/community-builders/",
+    image: "/images/community-builder-linkedIn.png",
+  },
+};
 
 export const topics = [
   "Machine learning",

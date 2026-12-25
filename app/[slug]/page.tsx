@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Comments } from "@/components/comments";
 import { Masthead } from "@/components/masthead";
 import { PostCard } from "@/components/post-card";
 import { Toc } from "@/components/toc";
+import { formatDate } from "@/lib/dates";
 import {
-  formatDate,
   pages,
   posts,
   relatedPosts,
@@ -20,8 +21,16 @@ import { renderMarkdown } from "@/lib/markdown";
 // Every address is known at build time; anything else is a 404.
 export const dynamicParams = false;
 
+// Pages with a route of their own under app/ are served there, not here.
+// Remove an entry when its dedicated route goes away.
+const DEDICATED_PAGES: Record<string, true> = {
+  "machine-learning-projects": true,
+};
+
 export function generateStaticParams() {
-  return [...posts, ...pages].map(({ slug }) => ({ slug }));
+  return [...posts, ...pages.filter((page) => !DEDICATED_PAGES[page.slug])].map(({ slug }) => ({
+    slug,
+  }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
@@ -118,6 +127,7 @@ async function Article({ post }: { post: Post }) {
           </div>
         </section>
       )}
+      <Comments />
     </>
   );
 }

@@ -126,12 +126,3 @@ export function relatedPosts(post: Post, count = 3) {
     .sort((a, b) => score(b) - score(a) || distance(a) - distance(b))
     .slice(0, count);
 }
-
-export function formatDate(date: string) {
-  return new Date(date).toLocaleDateString("en-AU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}

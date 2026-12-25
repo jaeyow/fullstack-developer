@@ -3,7 +3,7 @@ import { toJsxRuntime } from "hast-util-to-jsx-runtime";
 import { toString } from "hast-util-to-string";
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import rehypeShiki from "@shikijs/rehype";
 import rehypeRaw from "rehype-raw";
@@ -17,6 +17,9 @@ import { CodeBlock } from "@/components/code-block";
 import { imageInfo, type ImageInfo } from "./images";
 
 export type TocEntry = { id: string; text: string; depth: 2 | 3 };
+
+/** One h2 section of a page: its heading, its address, and its rendered content. */
+export type Section = { id: string; title: string; content: ReactNode };
 
 const processor = unified()
   .use(remarkParse)
@@ -48,9 +51,11 @@ function tidy() {
   };
 }
 
-export async function renderMarkdown(markdown: string) {
-  const tree = (await processor.run(processor.parse(markdown))) as Root;
+async function parse(markdown: string): Promise<Root> {
+  return (await processor.run(processor.parse(markdown))) as Root;
+}
 
+function collect(tree: Root) {
   const toc: TocEntry[] = [];
   const sources = new Set<string>();
   visit(tree, "element", (node) => {
@@ -64,20 +69,27 @@ export async function renderMarkdown(markdown: string) {
     }
     if (node.tagName === "img") sources.add(String(node.properties.src));
   });
+  return { toc, sources };
+}
 
+async function imagesFor(sources: Set<string>) {
   const images = new Map<string, ImageInfo>();
   await Promise.all(
     [...sources]
       .filter((src) => src.startsWith("/"))
       .map(async (src) => images.set(src, await imageInfo(src))),
   );
+  return images;
+}
 
-  const content = toJsxRuntime(tree, {
+function toContent(tree: Root, images: Map<string, ImageInfo>) {
+  return toJsxRuntime(tree, {
     Fragment,
     jsx,
     jsxs,
     components: {
       a: Anchor,
+
       pre: CodeBlock,
       table: (props) => (
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Table">
@@ -101,8 +113,44 @@ export async function renderMarkdown(markdown: string) {
       },
     },
   });
+}
 
-  return { content, toc };
+export async function renderMarkdown(markdown: string) {
+  const tree = await parse(markdown);
+  const { toc, sources } = collect(tree);
+  const images = await imagesFor(sources);
+  return { content: toContent(tree, images), toc };
+}
+
+/**
+ * The page split at each h2: whatever comes before the first heading, then one
+ * section per heading. The project cards on /machine-learning-projects/ use it.
+ */
+export async function renderSections(markdown: string) {
+  const tree = await parse(markdown);
+  const { sources } = collect(tree);
+  const images = await imagesFor(sources);
+
+  const intro: Root["children"] = [];
+  const sections: { id: string; title: string; nodes: Root["children"] }[] = [];
+  let open: (typeof sections)[number] | undefined;
+  for (const node of tree.children) {
+    if (node.type === "element" && node.tagName === "h2") {
+      open = { id: String(node.properties.id), title: toString(node).trim(), nodes: [] };
+      sections.push(open);
+      continue;
+    }
+    (open ? open.nodes : intro).push(node);
+  }
+
+  return {
+    intro: toContent({ type: "root", children: intro }, images),
+    sections: sections.map(({ id, title, nodes }) => ({
+      id,
+      title,
+      content: toContent({ type: "root", children: nodes }, images),
+    })),
+  };
 }
 
 function Anchor({ href = "", children, ...props }: ComponentProps<"a">) {

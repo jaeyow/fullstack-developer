@@ -8,8 +8,8 @@ Next.js site for Vercel. The approved design is in [docs/design.md](docs/design.
 ```sh
 npm install
 npm run dev     # http://localhost:3000
-npm run check   # types, lint, build, then every link, image and old address
-npm run test:browser  # the homepage in Chrome, at phone, tablet and desktop sizes
+npm run check   # types, lint, search, build, then every link, image and old address
+npm run test:browser  # the homepage and search in Chrome, at phone, tablet and desktop sizes
 ```
 
 ## Write a post
@@ -36,3 +36,10 @@ Images go in `public/images/`; write their address as `/images/...`. Scale them 
 
 Files in `content/drafts/` never appear on the site. To publish one, move it to `content/posts/` and
 replace `draft: true` with a `topic`.
+
+## Settings
+
+`lib/settings.ts` holds the settings the owner fills in. Comments stay hidden until the Giscus
+values are there; the file says how to get them. The search index (`/search-index.json`),
+`/feed.xml`, `/sitemap.xml` and `/robots.txt` are built from the posts at build time, so there is
+nothing to keep in step.
