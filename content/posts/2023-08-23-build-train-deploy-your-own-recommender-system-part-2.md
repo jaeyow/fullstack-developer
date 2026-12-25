@@ -5,6 +5,7 @@ date: 2023-08-22
 tags: ["AI", "AWS Lambda", "AWS SAM", "Comet", "Implicit Feedback", "Matrix Factorization", "Metaflow", "ML", "MLOps", "recommender system"]
 topic: Machine learning
 cover: /images/matrix-factorization-recommender/rsz_anton-maksimov-5642-su-qm37iptlcny-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 canonical_url: https://cevo.com.au/post/how-to-build-train-and-deploy-your-own-recommender-system-part-2/
 ---
 
@@ -37,7 +38,7 @@ Once a model has been logged into an experiment, it can then be registered into 
 
 ## Serverless Application Model
 
-I have decided to utilise [AWS Lambda](https://www.comet.com/docs/v2/guides/model-management/using-model-registry/) as our serverless solution for hosting our recommender system, opting to steer clear of managing servers, whether they are https://aws.amazon.com/ec2/ or docker containers in the cloud. Dealing with servers would be cumbersome for our small-scale system. While we could have taken the easy route and built our Lambda function and REST API using the AWS Console’s clickOps method, given the simplicity of our system, I wanted to challenge myself and delve into Infrastructure as Code (IAC), ensuring that our solution is maintained in source control.
+I have decided to utilise [AWS Lambda](https://aws.amazon.com/lambda/) as our serverless solution for hosting our recommender system, opting to steer clear of managing servers, whether they are https://aws.amazon.com/ec2/ or docker containers in the cloud. Dealing with servers would be cumbersome for our small-scale system. While we could have taken the easy route and built our Lambda function and REST API using the AWS Console’s clickOps method, given the simplicity of our system, I wanted to challenge myself and delve into Infrastructure as Code (IAC), ensuring that our solution is maintained in source control.
 
 <figure>
 	<a href="/images/matrix-factorization-recommender/AWS-Serverless-Application-Model.jpg"><img src="/images/matrix-factorization-recommender/AWS-Serverless-Application-Model.jpg"></a>

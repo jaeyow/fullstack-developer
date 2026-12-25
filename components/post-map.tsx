@@ -10,8 +10,16 @@ const PULL = 230;
 const IDLE = 6000;
 // A label stays this long while the pointer travels towards it.
 const GRACE = 250;
+// On a touch screen the click comes a little after the finger is lifted, but within this many ms.
+const CLICK_DELAY = 500;
+// The label's border radius in globals.css.
+const LABEL_CORNER = 18;
 
 type Node = Dot & { x: number; y: number; d: number; link: HTMLAnchorElement };
+
+/** How lit up a dot is, from 0 to 1, by the point the dots lean towards. */
+const glow = (node: Node) => Math.max(0, 1 - node.d / 190);
+const drawnRadius = (node: Node) => node.r + glow(node) * 3;
 
 /**
  * The homepage's background: a dot per post, each a real link. The canvas paints the graph; the
@@ -130,10 +138,10 @@ export function PostMap({ posts }: { posts: MapPost[] }) {
         }
       }
       for (const node of nodes) {
-        const near = Math.max(0, 1 - node.d / 190);
+        const near = glow(node);
         c.fillStyle = `rgba(${127 + 50 * near},${179 + 30 * near},${164 + 16 * near},${0.38 + near * 0.3})`;
         c.beginPath();
-        c.arc(node.x, node.y, node.r + near * 3, 0, 7);
+        c.arc(node.x, node.y, drawnRadius(node), 0, 7);
         c.fill();
         node.link.style.transform = `translate(${node.x}px,${node.y}px) translate(-50%,-50%)`;
       }
@@ -218,9 +226,10 @@ export function PostMap({ posts }: { posts: MapPost[] }) {
       graceUntil = 0;
       lastInput = performance.now();
     };
-    const moveTo = (x: number, y: number) => {
+    const moveTo = (x: number, y: number, travelling = true) => {
       release();
-      if (shown) {
+      if (!travelling) graceUntil = 0;
+      else if (shown) {
         const box = label.getBoundingClientRect();
         const away = (px: number, py: number) =>
           Math.hypot(px - clamp(px, box.left, box.right), py - clamp(py, box.top, box.bottom));
@@ -237,19 +246,76 @@ export function PostMap({ posts }: { posts: MapPost[] }) {
       graceTimer = window.setTimeout(updateLabel, GRACE + 10);
     };
 
+    // Pressing a dot can bring its label up under the finger. Until the click has arrived, that
+    // label takes no part, or press and release would hit different things and nothing would open.
+    let throughTimer = 0;
+    const pressedAt = { x: 0, y: 0 };
+    const letThrough = (on: boolean) => {
+      clearTimeout(throughTimer);
+      label.classList.toggle("is-through", on);
+    };
+
+    // The label's tap area reaches a little past what is drawn, so a dot can show inside it. Such
+    // a dot gets the points that are nearer to it than to the label; the drawn label keeps its own.
+    const dotBesideLabel = (x: number, y: number) => {
+      const box = label.getBoundingClientRect();
+      const corner = Math.min(LABEL_CORNER, box.width / 2, box.height / 2);
+      const toLabel =
+        Math.hypot(
+          x - clamp(x, box.left + corner, box.right - corner),
+          y - clamp(y, box.top + corner, box.bottom - corner),
+        ) - corner;
+      if (toLabel <= 0) return null;
+      let best: Node | null = null;
+      let distance = toLabel;
+      for (const node of nodes) {
+        const d = Math.hypot(x - node.x, y - node.y) - drawnRadius(node);
+        if (d <= distance) {
+          distance = d;
+          best = node;
+        }
+      }
+      return best;
+    };
+
     const pointer = (event: PointerEvent) => {
+      const { clientX: x, clientY: y } = event;
       hovering = event.pointerType === "mouse";
-      if (event.target === label) hold();
-      else moveTo(event.clientX, event.clientY);
+      if (event.target !== label) {
+        const press = event.type === "pointerdown";
+        if (press) {
+          letThrough(true);
+          pressedAt.x = x;
+          pressedAt.y = y;
+        }
+        return moveTo(x, y, !press);
+      }
+      const beside = dotBesideLabel(x, y);
+      if (event.type === "pointerdown") {
+        // The label must not move between press and release, or there is no click. So it stays,
+        // and leads to the pressed dot's article this once.
+        hold();
+        const node = beside ?? shown;
+        if (node) label.href = node.link.href;
+      } else if (beside && beside !== shown && !event.buttons) {
+        moveTo(x, y); // a mouse resting on that dot gets the dot's own label
+      } else {
+        hold();
+      }
     };
     // Once the browser scrolls with the finger it sends no more pointer events, only these.
     const touch = (event: TouchEvent) => {
       if (event.target !== label) moveTo(event.touches[0].clientX, event.touches[0].clientY);
     };
     const lift = (event: PointerEvent) => {
+      clearTimeout(throughTimer);
+      // After a slide there is no click to wait for.
+      const slid = Math.hypot(event.clientX - pressedAt.x, event.clientY - pressedAt.y) > 15;
+      if (slid || event.type === "pointercancel") letThrough(false);
+      else throughTimer = window.setTimeout(letThrough, CLICK_DELAY, false);
       if (event.pointerType === "mouse" || !held) return;
       release();
-      graceUntil = performance.now() + 500; // the click comes after this
+      graceUntil = performance.now() + CLICK_DELAY;
     };
     const leave = () => {
       hovering = false;
@@ -277,6 +343,7 @@ export function PostMap({ posts }: { posts: MapPost[] }) {
     addEventListener("pointerdown", pointer, passive);
     addEventListener("pointerup", lift, passive);
     addEventListener("pointercancel", lift, passive);
+    addEventListener("click", () => letThrough(false), passive);
     addEventListener("touchmove", touch, passive);
     addEventListener("scroll", scroll, passive);
     document.documentElement.addEventListener("pointerleave", leave, passive);
@@ -294,6 +361,7 @@ export function PostMap({ posts }: { posts: MapPost[] }) {
       resize.disconnect();
       cancelAnimationFrame(raf);
       clearTimeout(graceTimer);
+      clearTimeout(throughTimer);
     };
   }, [posts]);
 

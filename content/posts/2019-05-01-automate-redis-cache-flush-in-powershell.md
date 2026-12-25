@@ -5,6 +5,7 @@ date: 2019-05-01
 tags: ["powershell", "Redis", "continuous integration", "continuous delivery"]
 topic: APIs and back end
 cover: /images/taylor-kiser-373472-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Synopsis

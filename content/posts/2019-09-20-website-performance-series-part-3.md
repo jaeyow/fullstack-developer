@@ -5,6 +5,7 @@ date: 2019-10-08
 tags: ["web performance", "Lighthouse", "metrics", "performance optimization"]
 topic: Performance and leadership
 cover: /images/website-performance-series/everaldo-coelho-kpascpklczw-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [Website Performance Series](/tags/#web-performance)_
@@ -13,6 +14,7 @@ _Part of the [Website Performance Series](/tags/#web-performance)_
 <figure>
 	<a href="/images/website-performance-series/pwa-lighthouse.png"><img src="/images/website-performance-series/pwa-lighthouse.png"></a><figcaption>Tool: Lighthouse by Google</figcaption>
 </figure>
+
 To help web developers in their quest for a speedy site, Google brought us Lighthouse. You will at least need Chrome installed in your machine, and is available in a few workflows that suit you best. 
 
 - *In Chrome DevTools.* Easily audit pages that require authentication, and read your reports in a user-friendly format.

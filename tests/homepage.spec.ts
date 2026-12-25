@@ -146,6 +146,98 @@ test("a dot opens its article in the same tab", async ({ page, hasTouch, context
   expect(context.pages()).toHaveLength(1);
 });
 
+/** Where the dots are now, and how far each is outside the drawn label (negative: covered by it). */
+const places = (page: Page) =>
+  page.locator(".map-links a").evaluateAll((links) => {
+    const label = document.querySelector(".map-label.is-shown")?.getBoundingClientRect();
+    return links.map((link) => {
+      const box = link.getBoundingClientRect();
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      let outside = Infinity;
+      if (label) {
+        const corner = Math.min(18, label.height / 2);
+        const dx = Math.max(label.left + corner - x, x - label.right + corner, 0);
+        const dy = Math.max(label.top + corner - y, y - label.bottom + corner, 0);
+        outside = Math.hypot(dx, dy) - corner;
+      }
+      return { path: link.getAttribute("href")!, x, y, outside };
+    });
+  });
+
+async function checkDotsBesideLabels(page: Page, touch: boolean, some: typeof posts) {
+  let beside = 0;
+  let covered = 0;
+  for (const { path, title } of some) {
+    await test.step(path, async () => {
+      const showLabel = async () => {
+        // A fresh page, and a mouse that jumps to the dot, so no other label is in the way.
+        if (!touch) await page.mouse.move(1, 1);
+        await open(page);
+        const own = (await places(page)).find((place) => place.path === path)!;
+        // By tapping: right after a slide the browser takes a tap as the end of the slide.
+        if (touch) await press(page, own.x, own.y, touch);
+        else await page.mouse.move(own.x, own.y);
+        await expect(page.locator(LABEL)).toHaveText(title);
+        await opened(page); // forget the tap
+      };
+      await showLabel();
+      // Every dot that shows near the label, and the covered one nearest to its edge.
+      const near = (await places(page))
+        .filter((place) => place.path !== path && place.outside < 12)
+        .toSorted((a, b) => b.outside - a.outside);
+      const showing = near.filter((place) => place.outside > 0);
+      for (const [i, { path: other }] of near.slice(0, showing.length + 1).entries()) {
+        if (i) await showLabel();
+        const at = (await places(page)).find((place) => place.path === other)!;
+        if (Math.abs(at.outside) < 1) continue; // on the very edge, and the dots drift
+        await press(page, at.x, at.y, touch);
+        if (at.outside > 0) {
+          expect(await opened(page), `the dot of ${other}`).toBe(other);
+          beside++;
+        } else {
+          expect(await opened(page), `the label over the dot of ${other}`).toBe(path);
+          covered++;
+        }
+      }
+    });
+  }
+  // At this size there are plenty of both; at others the dots may lie too far apart.
+  if (page.viewportSize()!.width === 390) {
+    expect(beside, "dots beside an open label").toBeGreaterThan(0);
+    expect(covered, "dots under an open label").toBeGreaterThan(0);
+  }
+}
+
+for (const { name, some } of parts) {
+  test(`a dot beside an open label opens its own article, ${name}`, async ({ page, hasTouch }) => {
+    test.setTimeout(60_000);
+    await checkDotsBesideLabels(page, Boolean(hasTouch), some);
+  });
+}
+
+test("dots pressed one after another open their own articles", async ({ page, hasTouch }) => {
+  test.setTimeout(120_000);
+  await open(page);
+  let pressed = 0;
+  for (const { path, title } of [...posts, ...posts.toReversed()]) {
+    const at = (await places(page)).find((place) => place.path === path)!;
+    if (at.outside < 1) continue; // covered by the label of the one before
+    await press(page, at.x, at.y, Boolean(hasTouch));
+    expect(await opened(page), `the dot of ${path}`).toBe(path);
+    pressed++;
+    // Its label comes up, unless another dot is nearer. Then the next dots are measured.
+    await page
+      .waitForFunction(
+        ([selector, text]) => document.querySelector(selector)?.textContent === text,
+        [LABEL, title],
+        { timeout: 400 },
+      )
+      .catch(() => {});
+  }
+  expect(pressed).toBeGreaterThan(posts.length);
+});
+
 test("the label holds still while pointed at", async ({ page, hasTouch }) => {
   test.skip(Boolean(hasTouch), "a mouse only");
   await open(page);
@@ -274,6 +366,11 @@ test.describe("with reduced motion", () => {
     test(`every dot and its label open the right article, ${name}`, async ({ page, hasTouch }) => {
       test.setTimeout(60_000);
       await checkDotsAndLabels(page, Boolean(hasTouch), some);
+    });
+
+    test(`a dot beside an open label opens its own article, ${name}`, async ({ page, hasTouch }) => {
+      test.setTimeout(60_000);
+      await checkDotsBesideLabels(page, Boolean(hasTouch), some);
     });
   }
 });

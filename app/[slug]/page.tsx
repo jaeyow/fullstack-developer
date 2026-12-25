@@ -16,7 +16,7 @@ import {
   type Post,
 } from "@/lib/content";
 import { imageInfo } from "@/lib/images";
-import { renderMarkdown } from "@/lib/markdown";
+import { renderInline, renderMarkdown } from "@/lib/markdown";
 
 // Every address is known at build time; anything else is a 404.
 export const dynamicParams = false;
@@ -94,6 +94,11 @@ async function Article({ post }: { post: Post }) {
               sizes="(min-width: 1360px) 1224px, 92vw"
               className="aspect-[16/9] w-full rounded-[18px] object-cover sm:aspect-[5/2]"
             />
+            {post.caption && (
+              <p className="mt-3 text-center text-[13px] text-soft">
+                {await renderInline(post.caption)}
+              </p>
+            )}
           </div>
         </div>
         <div className="reading">

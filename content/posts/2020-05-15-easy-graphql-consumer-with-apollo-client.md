@@ -5,6 +5,7 @@ date: 2020-05-15
 tags: ["GraphQL", "Apollo Client", "Github Actions", "Formula 1", "AWS S3"]
 topic: APIs and back end
 cover: /images/graphql-client/leonardo-yip-ncwnjmevtcw-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [GraphQL Series](/tags/#graphql)_

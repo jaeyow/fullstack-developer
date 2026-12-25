@@ -5,6 +5,7 @@ date: 2019-11-23
 tags: ["web performance", "lighthouse"]
 topic: Performance and leadership
 cover: /images/website-performance-series/marc-olivier-jodoin-nqoinj-ttqm-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [Website Performance Series](/tags/#web-performance)_

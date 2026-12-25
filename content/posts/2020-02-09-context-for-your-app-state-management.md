@@ -5,6 +5,7 @@ date: 2020-02-09
 tags: ["React", "state management", "Context API", "Redux", "MobX"]
 topic: Front end
 cover: /images/react-state-management/lucas-benjamin-wQLAGv4_OYs-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Managing React application state

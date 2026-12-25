@@ -5,6 +5,7 @@ date: 2019-11-13
 tags: ["leadership", "influence", "opportunity", "soft skills"]
 topic: Performance and leadership
 cover: /images/software-and-leadership/jehyun-sung-6u5aemqiajg-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Yeah I'd like to lead, but I'm not in charge!

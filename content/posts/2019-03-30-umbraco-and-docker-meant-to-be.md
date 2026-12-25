@@ -5,6 +5,7 @@ date: 2019-03-30
 tags: ["docker", "development environment", "umbraco", "tips"]
 topic: APIs and back end
 cover: /images/umbraco-and-docker/daniel-cheung-554579-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Past meets the present (or future?)

@@ -5,6 +5,7 @@ date: 2022-04-04
 tags: ["Micro-frontends building blocks", "Monorepo", "software engineering"]
 topic: Front end
 cover: /images/micro-frontends-series/rsz_75_dustin-humes-gwim_hpiswi-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [Micro-frontends building blocks Series](/tags/#micro-frontends-building-blocks)_

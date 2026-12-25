@@ -5,6 +5,7 @@ date: 2023-07-22
 tags: ["AI", "Comet", "Implicit Feedback", "Matrix Factorisation", "Metaflow", "ML", "MLOps", "recommendation engine", "recommendation system", "recommender system"]
 topic: Machine learning
 cover: /images/matrix-factorization-recommender/rsz_anton-maksimov-5642-su-qm37iptlcny-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 canonical_url: https://cevo.com.au/post/build-train-deploy-your-own-recommender-system/
 ---
 

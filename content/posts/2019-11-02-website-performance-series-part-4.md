@@ -5,6 +5,7 @@ date: 2019-11-02
 tags: ["case studies", "real world", "web performance", "conversion rate", "page load times"]
 topic: Performance and leadership
 cover: /images/website-performance-series/spacex-uj3hvdfquji-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [Website Performance Series](/tags/#web-performance)_
@@ -82,6 +83,7 @@ As a result of this shared goal, automated and measurable process, Carousell wer
 <figure>
 	<a href="/images/website-performance-series/carousell-perf-improvements.png"><img src="/images/website-performance-series/carousell-perf-improvements.png"></a><figcaption>Carousell Performance Improvements</figcaption>
 </figure>
+
 What's good about their results is that there is something in it for everyone who were part of the project. The product team cares about the page load time. The marketing team - increase the organic traffic and improved click through rates, and the sales team cared about how many buyers and sellers actually interact with the application. Because it is a shared goal, and there is a sense of ownership of that problem, it follows that everyone concerned will gladly to take part in the formulating the solution.  
 
 ## Conclusion

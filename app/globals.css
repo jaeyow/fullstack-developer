@@ -139,7 +139,8 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .map-label:not(.is-shown) {
+  .map-label:not(.is-shown),
+  .map-label.is-through {
     pointer-events: none;
   }
   /* A little more to hit than the eye sees, reaching down to the dot. */

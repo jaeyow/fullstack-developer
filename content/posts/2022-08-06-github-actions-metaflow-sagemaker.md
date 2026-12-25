@@ -5,6 +5,7 @@ date: 2022-08-05
 tags: ["Machine Learning", "SageMaker", "ML algorithms", "Metaflow"]
 topic: Machine learning
 cover: /images/sagemaker-series/kevin-ku-w7zyugynprq-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 Fully working source code is freely [available here](https://github.com/jaeyow/sagemaker-linear-learner).
@@ -44,7 +45,7 @@ A typical Data Science project starts with the Prototyping stage, and the tool w
 
 It allows me to quickly play with the data, create visualizations, transform data, train and deploy them to an extent. It is awesome, and it has become my favorite too. However, when and if the project needs to progress to production, we need a better tool and work practice. Many teams still deploy to production with their laptop and Jupyter Notebook setup, and though you can, you really shouldn't.
 
-> The main characteristic of production workflows is that they should run without a human operator: they should start, execute, and output results automatically. Note that automation doesn’t imply that they work in isolation. They can start as a result of some external event, such as new data becoming available. --Ville Tuulos, [Effective Data Science Infrastructure](https://www.manning.com/books/effective-data-science-infrastructure)
+> The main characteristic of production workflows is that they should run without a human operator: they should start, execute, and output results automatically. Note that automation doesn’t imply that they work in isolation. They can start as a result of some external event, such as new data becoming available. –Ville Tuulos, [Effective Data Science Infrastructure](https://www.manning.com/books/effective-data-science-infrastructure)
 
 Because my background is in Software Engineering, I've been honed to the process of **continuous integration and deployment** for virtually all my software projects. That all projects should have the ability to be built and deployed at a click of a button, or as a result of a schedule or event, even multiple times a day if required.
 

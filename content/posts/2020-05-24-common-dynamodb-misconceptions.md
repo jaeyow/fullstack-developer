@@ -5,6 +5,7 @@ date: 2020-05-24
 tags: ["DynamoDB", "NoSQL", "One Table Design"]
 topic: AWS
 cover: /images/dynamodb-misconceptions/jakob-puff-se6xpbbqfhe-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [DynamoDB Series](/tags/#dynamodb)_

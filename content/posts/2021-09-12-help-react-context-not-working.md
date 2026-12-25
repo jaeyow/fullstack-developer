@@ -5,6 +5,7 @@ date: 2021-09-12
 tags: ["React", "Context API"]
 topic: Front end
 cover: /images/react-context/halacious-ogvqxgl7xo4-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 - [Github Repo here](https://github.com/jaeyow/global-vs-local-context)
@@ -23,7 +24,7 @@ In this short article, let's investigate why React Context did not quite work as
 
 Below I have created a Context Provider for our simple application. This context provides a counter and functions to increment and decrement its value. We also have a counter name and its setter. This code is also available [in this Code Sandbox](https://codesandbox.io/s/xifmu).
 
- ```jsx
+```jsx
 import React, { useState } from "react";
 
 const defaultValue = {

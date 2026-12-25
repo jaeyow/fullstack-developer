@@ -5,6 +5,7 @@ date: 2022-04-23
 tags: ["Micro-frontends building blocks", "Webpack Module Federation", "software engineering"]
 topic: Front end
 cover: /images/micro-frontends-series/rsz_teng-yuhong-qmehmiyaxvy-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [Micro-frontends building blocks Series](/tags/#micro-frontends-building-blocks)_

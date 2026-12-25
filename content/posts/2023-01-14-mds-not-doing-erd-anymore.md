@@ -5,6 +5,7 @@ date: 2023-01-14
 tags: ["SQL", "Entity Relationship Diagram", "DB Modelling", "Master of Data Science"]
 topic: Data science
 cover: /images/master-of-data-science/jan-antonin-kolar-lrox0shwjuq-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Database Systems

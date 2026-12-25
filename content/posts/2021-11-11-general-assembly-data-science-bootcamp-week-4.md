@@ -5,6 +5,7 @@ date: 2021-11-10
 tags: ["General Assembly Bootcamp", "Data Science"]
 topic: Data science
 cover: /images/general-assembly/sajad-nori-xihagoynhn4-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [General Assembly Data Science Bootcamp Series](/tags/#general-assembly-bootcamp)_

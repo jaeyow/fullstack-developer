@@ -15,6 +15,7 @@ import { unified } from "unified";
 import { SKIP, visit } from "unist-util-visit";
 import { CodeBlock } from "@/components/code-block";
 import { imageInfo, type ImageInfo } from "./images";
+import { site } from "./site";
 
 export type TocEntry = { id: string; text: string; depth: 2 | 3 };
 
@@ -34,7 +35,10 @@ const processor = unified()
     defaultLanguage: "text",
   });
 
-/** The page title is the only h1, and a picture without alt text takes its figure's caption. */
+/**
+ * The page title is the only h1, a picture without alt text takes its figure's caption, and a link
+ * around a picture that has neither is named after where it leads.
+ */
 function tidy() {
   return (tree: Root) => {
     visit(tree, "element", (node) => {
@@ -47,6 +51,19 @@ function tidy() {
       visit(node, { tagName: "img" }, (el) => {
         (el as Element).properties.alt ||= caption;
       });
+    });
+    visit(tree, { tagName: "a" }, (node) => {
+      const link = node as Element;
+      const { href } = link.properties;
+      if (!href || toString(link).trim()) return;
+      let named = false;
+      visit(link, { tagName: "img" }, (el) => {
+        named ||= Boolean((el as Element).properties.alt);
+      });
+      if (named) return;
+      link.properties.ariaLabel = String(href).startsWith("/images/")
+        ? "Open the full-size image"
+        : new URL(String(href), site.url).hostname;
     });
   };
 }
@@ -122,6 +139,15 @@ export async function renderMarkdown(markdown: string) {
   return { content: toContent(tree, images), toc };
 }
 
+/** One line of Markdown without its wrapping paragraph, such as a photo credit. */
+export async function renderInline(markdown: string): Promise<ReactNode> {
+  const tree = await parse(markdown);
+  const [only] = tree.children;
+  const nodes =
+    only?.type === "element" && only.tagName === "p" ? only.children : tree.children;
+  return toContent({ type: "root", children: nodes }, new Map());
+}
+
 /**
  * The page split at each h2: whatever comes before the first heading, then one
  * section per heading. The project cards on /machine-learning-projects/ use it.
@@ -153,7 +179,12 @@ export async function renderSections(markdown: string) {
   };
 }
 
-function Anchor({ href = "", children, ...props }: ComponentProps<"a">) {
+function Anchor({ href, children, ...props }: ComponentProps<"a">) {
+  if (!href) {
+    // An anchor marker such as <a id="TimeToInteractive"></a>: it keeps its id as a
+    // jump target, and must not become a nameless link with an empty href.
+    return <a {...props}>{children}</a>;
+  }
   if (/^https?:/.test(href)) {
     return (
       <a {...props} href={href} target="_blank" rel="noopener">

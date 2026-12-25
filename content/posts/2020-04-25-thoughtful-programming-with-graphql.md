@@ -5,6 +5,7 @@ date: 2020-04-25
 tags: ["GraphQL", "mindfulness", "thoughtful programming", "Apollo"]
 topic: APIs and back end
 cover: /images/mindfulness-graphql/max-rovensky-vs-pjch5goo-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [GraphQL Series](/tags/#graphql)_

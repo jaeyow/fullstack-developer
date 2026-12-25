@@ -17,6 +17,8 @@ export type Post = {
   tags: string[];
   topic: Topic;
   cover: string;
+  /** Shown under the cover image, as the old site's `header.caption` was. Markdown. */
+  caption?: string;
   canonicalUrl?: string;
   body: string;
   readingMinutes: number;
@@ -61,6 +63,7 @@ function loadPost({ file, data, body }: ReturnType<typeof readFolder>[number]): 
     tags: data.tags.map(String),
     topic: data.topic,
     cover: data.cover,
+    caption: typeof data.caption === "string" ? data.caption : undefined,
     canonicalUrl: data.canonical_url,
     body,
     readingMinutes: Math.max(1, Math.round(countWords(body) / 200)),

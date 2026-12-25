@@ -5,6 +5,7 @@ date: 2020-05-08
 tags: ["GraphQL", "Apollo Server", "Serverless", "Github Actions"]
 topic: APIs and back end
 cover: /images/graphql-server/austin-templeton-twmny0rtvoo-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [GraphQL Series](/tags/#graphql)_

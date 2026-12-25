@@ -5,6 +5,7 @@ date: 2022-07-19
 tags: ["MLOps", "Metaflow", "AWS", "PAAS", "SAAS", "Machine Learning", "Startup"]
 topic: Machine learning
 cover: /images/kazuend-ccthplhmrzi-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Quick recap of the AWS Summit ANZ

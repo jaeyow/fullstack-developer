@@ -5,6 +5,7 @@ date: 2023-03-06
 tags: ["AI", "Amazon Rekognition", "Amazon Rekognition Custom Labels", "AWS Amplify", "ML"]
 topic: Machine learning
 cover: /images/accelerate-ml-application-development-in-aws/ion-fet-qrawwgv6gmo-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 canonical_url: https://cevo.com.au/post/accelerate-ml-application-development-in-aws/
 ---
 

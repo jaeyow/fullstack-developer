@@ -5,6 +5,7 @@ date: 2020-06-19
 tags: ["DynamoDB", "NoSQL", "Single-Table Design", "Serverless", "NodeJS", "Formula 1"]
 topic: AWS
 cover: /images/single-table-design/ali-yahya-p_iahlsuany-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [DynamoDB Series](/tags/#dynamodb)_

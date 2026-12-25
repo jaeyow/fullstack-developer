@@ -5,6 +5,7 @@ date: 2019-09-14
 tags: ["web performance", "conversion rate", "page load times", "web optimization", "SEO", "page traffic"]
 topic: Performance and leadership
 cover: /images/website-performance-series/alex-holyoake-nf4rpvtgbey-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [Website Performance Series](/tags/#web-performance)_
@@ -16,6 +17,7 @@ For example a product page that sells digital cameras has the primary purpose of
 <figure>
 	<a href="/images/website-performance-series/screen-amazon-product-listing-900x600.jpg"><img src="/images/website-performance-series/screen-amazon-product-listing-900x600.jpg"></a><figcaption>Figure: Amazon product detail page</figcaption>
 </figure>
+
 A contact page is designed to direct the visitor how to get in contact with customer support to solve issues they are facing. 
 <figure>
 	<a href="/images/website-performance-series/sample-contact-us-page.png"><img src="/images/website-performance-series/sample-contact-us-page.png"></a><figcaption>Figure: HubSpot contact page</figcaption>

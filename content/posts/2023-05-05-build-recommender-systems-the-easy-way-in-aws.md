@@ -5,6 +5,7 @@ date: 2023-05-04
 tags: ["AI", "ML", "Recommender System", "Recommender Engine", "Recommendation System", "Recommendation Engine"]
 topic: Machine learning
 cover: /images/amazon-personalize/rsz_hoover-tung-bslsdcqww0m-unsplash.webp
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 canonical_url: https://cevo.com.au/post/build-recommender-systems-the-easy-way-in-aws/
 ---
 

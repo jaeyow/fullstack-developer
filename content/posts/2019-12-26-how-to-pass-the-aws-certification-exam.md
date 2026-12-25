@@ -5,6 +5,7 @@ date: 2019-12-26
 tags: ["amazon web services", "certification", "certified developer associate", "preparation"]
 topic: AWS
 cover: /images/sergey-zolkin-_uey8ati6d0-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Yeah, so I took the AWS Certified Developer - Associate Exam

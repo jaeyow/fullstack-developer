@@ -5,6 +5,7 @@ date: 2019-09-19
 tags: ["web performance", "conversion rate", "page load times", "performance budget", "lighthouse"]
 topic: Performance and leadership
 cover: /images/website-performance-series/harley-davidson-bwxsi8tcxlk-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 _Part of the [Website Performance Series](/tags/#web-performance)_

@@ -113,7 +113,10 @@ async function check() {
 
   const images = lines("migration/legacy-images.txt");
   await each(images, async (address) => {
-    if (!(await status(encodeURI(address)))) problems.push(`Old image address not served: ${address}`);
+    // Some browsers and sites write a comma as it is, others as %2C.
+    for (const written of new Set([encodeURI(address), encodeURI(address).replaceAll(",", "%2C")])) {
+      if (!(await status(written))) problems.push(`Old image address not served: ${written}`);
+    }
   });
 
   await each(drafts, async (address) => {

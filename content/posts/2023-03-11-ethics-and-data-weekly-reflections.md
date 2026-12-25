@@ -5,6 +5,7 @@ date: 2023-03-10
 tags: ["AI", "ML", "Data", "Ethics", "Data Ethics", "Fairness"]
 topic: Data science
 cover: /images/ethics-and-data-weekly-reflections/piret-ilver-98MbUldcDJY-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Introduction

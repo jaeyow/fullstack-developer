@@ -5,6 +5,7 @@ date: 2021-07-17
 tags: ["Jamstack", "GraphQL", "NextJS", "Static Site Generation", "Server Side Render", "Client Side Render"]
 topic: Front end
 cover: /images/nextjs/abed-ismail-pbumdq3q_c8-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 [Github Repo is available](https://github.com/jaeyow/nextjs-trials) for the demo app used in this article.

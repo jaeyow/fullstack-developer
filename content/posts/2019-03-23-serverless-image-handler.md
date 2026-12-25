@@ -5,6 +5,7 @@ date: 2019-03-23
 tags: ["AWS", "serverless", "lambda", "CDN"]
 topic: AWS
 cover: /images/age-barros-425536-unsplash.jpg
+caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Why an image handler
