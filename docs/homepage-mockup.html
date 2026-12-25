@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Homepage mockups</title>
+<meta name="claude:search" content="Three interactive homepage mockups for the Full Stack Developer Tips blog: Magnet, Post map and Ripples. Move a mouse or drag a finger and the background reacts. In Post map, each dot is a link to an article. A bar at the bottom switches design and sets whether the effect fills the top banner or the whole page. A website design comparison or prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-padding-top:24px}
+body{margin:0;overflow-x:clip;position:relative;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;padding-bottom:132px}
+body[data-v=magnet]{--bg:#fff;--ink:#0c1230;--soft:#4c5474;--hot:#1240e0;--line:#cfd7f3;--card:#eef2ff;--head:"Space Grotesk"}
+body[data-v=map]{--bg:#062a27;--ink:#f0faf4;--soft:#a9c9bf;--hot:#d8f26e;--line:#23504a;--card:#0d3a35;--head:"Familjen Grotesk"}
+body[data-v=ripple]{--bg:#ff6540;--ink:#1c0a05;--soft:#4a1a0d;--hot:#1c0a05;--line:#d94521;--card:#fff3ec;--head:"Schibsted Grotesk"}
+canvas{position:absolute;inset:0 0 auto;width:100%;pointer-events:none;transition:opacity .4s}
+canvas.whole{position:fixed}
+header,.hero,section,footer{position:relative;padding-inline:max(5vw,18px);max-width:1360px;margin-inline:auto}
+header{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding-block:20px;font-weight:500}
+header b{font:600 18px var(--head),sans-serif;margin-right:auto}
+.hero{min-height:72vh;min-height:72svh;display:grid;align-content:center;gap:18px;touch-action:pan-y;padding-block:32px}
+h1,h2,h3{font-family:var(--head),sans-serif;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,7.2vw,92px);letter-spacing:-.03em;font-weight:600;max-width:10ch}
+.hero p{margin:0;font-size:18px;max-width:38ch;color:var(--soft)}
+.me{display:flex;gap:12px;align-items:center;font-size:15px}
+.me i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--hot);color:var(--bg);display:grid;place-items:center;font:600 16px var(--head),sans-serif}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:22px;letter-spacing:-.02em}
+section{padding-block:44px}
+.posts{display:grid;gap:14px}
+article{background:var(--card);padding:22px;transition:transform .2s;display:grid;gap:10px;align-content:start}
+article:hover{transform:translateY(-4px)}
+h3{font-size:22px;line-height:1.18}
+article p{margin:0;color:var(--soft);font-size:15px}
+article small{font-size:14px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:10px 28px;font:500 clamp(20px,2.6vw,30px) var(--head),sans-serif}
+.tags span:hover{color:var(--hot)}
+footer{padding-block:32px;color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 28px}
+/* Magnet: ruled list */
+[data-v=magnet] .posts{gap:0}
+[data-v=magnet] article{background:var(--bg);border-top:1px solid var(--ink);padding:22px 0;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:24px}
+[data-v=magnet] article:hover{transform:translateX(10px)}
+[data-v=magnet] article:hover h3{color:var(--hot)}
+/* Map: even cards */
+[data-v=map] .posts{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+[data-v=map] article{border-radius:18px}
+[data-v=map] article:hover{background:#15504a}
+/* Ripples: lead story */
+[data-v=ripple] h1{font-weight:800;max-width:none;font-size:clamp(46px,10.5vw,150px);line-height:.92}
+[data-v=ripple] h2,[data-v=ripple] h3{font-weight:800}
+[data-v=ripple] .posts{grid-template-columns:repeat(6,minmax(0,1fr))}
+[data-v=ripple] article{grid-column:span 2}
+[data-v=ripple] article:nth-child(1){grid-column:span 4;grid-row:span 2;align-content:end;background:var(--ink);--soft:#ffd2c3;color:#fff3ec}
+[data-v=ripple] article:nth-child(1) h3{font-size:clamp(28px,4vw,50px)}
+@media(max-width:700px){
+ .hero{min-height:78svh}
+ [data-v=map] .hero{align-content:start}
+ [data-v=magnet] article{grid-template-columns:minmax(0,1fr);gap:8px}
+ [data-v=ripple] article,[data-v=ripple] article:nth-child(1){grid-column:1/-1}
+}
+article{position:relative}h3 a{color:inherit;text-decoration:none}h3 a::after{content:'';position:absolute;inset:0}
+#links{position:absolute;z-index:1;inset:0 0 auto;height:0}#links.whole{position:fixed}
+#links a{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;touch-action:pan-y}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#tip{position:fixed;z-index:2;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;background:#1b4f48;color:#d3e6dc;font-weight:500;font-size:15px;padding:6px 14px;border-radius:18px;transition:opacity .25s;text-decoration:none}
+#tip::after{content:'';position:absolute;inset:-5px -4px -8px}
+#tip:hover{background:#26655c}
+body:not([data-v=map]) #tip{display:none}
+/* Mockup control bar, not part of the site */
+nav{position:fixed;z-index:5;inset:auto 0 0;background:#111;color:#fff;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center;font:500 15px Inter,sans-serif}
+nav div{display:flex;gap:4px}
+nav button{font:inherit;color:#fff;background:#2b2b2b;border:0;min-height:44px;padding:0 15px;border-radius:8px;cursor:pointer}
+nav button[aria-pressed=true]{background:#fff;color:#111}
+nav button:focus-visible{outline:3px solid #6da0ff;outline-offset:2px}
+@media(max-width:420px){nav button{padding:0 11px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){article{transition:none}}
+</style></head>
+<body data-v="map">
+<canvas id="fx" aria-hidden="true"></canvas><div id="links"></div><a id="tip" aria-hidden="true" tabindex="-1" target="_blank" rel="noopener"></a>
+<header><b>Full Stack Developer Tips</b><span>Posts</span><span>ML projects</span><span>Masters</span><span>About</span><span>Search</span></header>
+<main>
+<div class="hero"><h1>Full Stack Developer Tips</h1>
+<p>Adventures of a full stack developer, from the front end to machine learning in AWS.</p>
+<div class="me"><i>JR</i><span>Jose Reyes, Sydney<br>AWS Community Builder</span></div></div>
+<section><h2>Latest posts</h2><div class="posts" id="posts"></div></section>
+<section><h2>Browse by topic</h2><div class="tags" id="tags"></div></section>
+</main>
+<footer><span>LinkedIn</span><span>Twitter</span><span>GitHub</span><span>RSS</span><span>Mockup: posts open on the current live site. The menu and these links don't work yet.</span></footer>
+<nav aria-label="Mockup controls">
+<div id="designs"><button id="b-magnet" data-v="magnet">1 Magnet</button><button id="b-map" data-v="map">2 Post map</button><button id="b-ripple" data-v="ripple">3 Ripples</button></div>
+<div id="areas"><button id="b-banner" data-a="banner">Top banner</button><button id="b-whole" data-a="whole">Whole page</button></div>
+<button id="play" hidden>Play motion</button>
+</nav>
+<script>
+{
+const $=i=>document.getElementById(i);
+const posts=[
+['Aug 2023','How to Build, Train and Deploy Your Own Recommender System – Part 2','We build a recommender system from the ground up with matrix factorization, then deploy the model to production in AWS.'],
+['Jul 2023','How to Build, Train and Deploy Your Own Recommender System – Part 1','Matrix factorization for implicit feedback, put together with Metaflow and tracked in Comet.'],
+['May 2023','Build Recommender Systems the Easy Way in AWS','A tuned recommender system can take great effort. The good news is that AWS can do the heavy lifting for you.'],
+['Mar 2023','Ethics in Data, Weekly Reflections','Six weekly instalments on current and relevant topics relating to ethics in data.'],
+['Mar 2023','Accelerate ML Application Development in AWS','Get your ML application to production quicker with Amazon Rekognition and AWS Amplify.'],
+['Jan 2023','Remember the last time you created an Entity Relationship diagram? I can\'t.','(Re)Learning how to create conceptual models when building software.']];
+const cards=['build-train-deploy-your-own-recommender-system-part-2', 'build-train-deploy-your-own-recommender-system-part-1', 'build-recommender-systems-the-easy-way-in-aws', 'ethics-and-data-weekly-reflections', 'accelerate-ml-application-development-in-aws', 'mds-not-doing-erd-anymore'];
+$('posts').innerHTML=posts.map((p,i)=>`<article><small>${p[0]}</small><h3><a href="https://fullstackdeveloper.tips/${cards[i]}/" target="_blank" rel="noopener">${p[1]}</a></h3><p>${p[2]}</p></article>`).join('');
+const topics={
+'Machine learning':[['Your Own Recommender System – Part 2','build-train-deploy-your-own-recommender-system-part-2'],['Your Own Recommender System – Part 1','build-train-deploy-your-own-recommender-system-part-1'],['Recommender Systems the Easy Way in AWS','build-recommender-systems-the-easy-way-in-aws'],['Small to Reasonable Scale MLOps','mlops-at-reasonable-scale'],['GitHub Actions, Metaflow and SageMaker','github-actions-metaflow-sagemaker'],['Accelerate ML Development in AWS','accelerate-ml-application-development-in-aws']],
+'Data science':[['Ethics in Data, Weekly Reflections','ethics-and-data-weekly-reflections'],['Entity Relationship diagrams','mds-not-doing-erd-anymore'],['Data Science Bootcamp - Week 1','general-assembly-data-science-bootcamp'],['Data Science Bootcamp - Week 2','general-assembly-data-science-bootcamp-week-2'],['Data Science Bootcamp - Week 3','general-assembly-data-science-bootcamp-week-3'],['Data Science Bootcamp - Week 4','general-assembly-data-science-bootcamp-week-4'],['Data Science Bootcamp - Week 5 & 6','general-assembly-data-science-bootcamp-week-5'],['Data Science Bootcamp - Week 10','general-assembly-data-science-bootcamp-week-10'],['Bootcamp - MLOps on the cheap!','general-assembly-data-science-bootcamp-mlops']],
+'AWS':[['AWS Summit 2022, day 1','day-1-aws-summit-2022'],['AWS Summit 2022, day 2','day-2-aws-summit-2022'],['5 misconceptions about DynamoDB','common-dynamodb-misconceptions'],['DynamoDB and Single-Table Design','so-how-do-you-start-with-dynamodb'],['AWS Certifications - worth it?','how-to-pass-the-aws-certification-exam'],['Image handler in 25 minutes','serverless-image-handler']],
+'Front end':[['Pre-render strategies in NextJS','pre-render-strategies-with-nextjs'],['Updating React Context','help-react-context-not-working'],['Managing React application state','context-for-your-app-state-management'],['Micro-frontends: Monorepos','microfrontend-building-blocks-monorepo'],['Micro-frontends: Module Federation','microfrontend-building-blocks-module-federation'],['Penny Pinching using the Jamstack','penny-pinching-using-jamstack']],
+'APIs and back end':[['7 reasons GraphQL is better than REST','thoughtful-programming-with-graphql'],['6 Steps to your first GraphQL server','6-steps-to-your-first-graphql-server'],['GraphQL consumer with Apollo Client','easy-graphql-consumer-with-apollo-client'],['The BFF Pattern in the wild','seeing-the-bff-pattern-used-in-the-wild'],['Docker and Umbraco - meant to be?','umbraco-and-docker-meant-to-be'],['Automate Redis cache flush','automate-redis-cache-flush-in-powershell']],
+'Performance and leadership':[1,2,3,4,5].map(n=>['Website Performance - Part '+n,'website-performance-series-part-'+n]).concat([['How can I lead when not in charge?','how-to-lead-when-you-are-not-in-charge']])};
+const site='https://fullstackdeveloper.tips/';
+$('tags').innerHTML=Object.keys(topics).map(t=>`<span>${t}</span>`).join('');
+
+const cv=$('fx'),c=cv.getContext('2d'),hero=document.querySelector('.hero'),tip=$('tip'),links=$('links');
+const mq=matchMedia('(prefers-reduced-motion:reduce)');
+let v='map',area='whole',W=0,H=0,still=mq.matches,raf=0;
+const P={x:0,y:0,tx:0,ty:0,last:-1e9};
+let nodes=[],cols=0,rows=0,a,b;
+const SX=12,SY=17;
+
+function size(){
+  const h=area==='whole'?innerHeight:hero.offsetTop+hero.offsetHeight+(hero.offsetParent===document.body?0:0);
+  const d=Math.min(devicePixelRatio||1,2);
+  W=document.documentElement.clientWidth;H=h;
+  cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  cols=Math.ceil(W/SX)+3;rows=Math.ceil(H/SY)+3;a=new Float32Array(cols*rows);b=new Float32Array(cols*rows);
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const wide=W>700,keys=Object.keys(topics),V=H-(area==='whole'?document.querySelector('nav').offsetHeight+20:0);nodes=[];
+  keys.forEach((k,i)=>{
+    const cx=wide?W*(.17+.33*(i%3)):W*(.27+.46*(i%2)),cy=wide?V*(i<3?.3:.73)+(i%3===1?V*.03:0):V*(.2+.27*(i>>1));
+    topics[k].forEach((t,j)=>{const an=j/topics[k].length*6.28+i+rnd()*.25,r=.74+.32*rnd(),rx=W*(wide?.15:.2),ry=V*(wide?.2:.115);
+      const x=cx+Math.cos(an)*r*rx,y=cy+Math.sin(an)*r*ry;nodes.push({t:t[0],u:t[1],k:i,hx:x,hy:y,x,y,p:rnd()*6.28,r:3.5+rnd()*3.5})})});
+  links.replaceChildren(...nodes.map(n=>{const e=document.createElement('a');e.href=site+n.u+'/';e.target='_blank';e.rel='noopener';e.ariaLabel=n.t;e.style.transform=`translate(${n.x}px,${n.y}px)`;
+    e.onfocus=()=>{if(e.matches(':focus-visible')){P.tx=n.hx;P.ty=n.hy;P.last=performance.now()+6e4}};return n.e=e}));
+  dim();
+}
+function dim(){links.hidden=v!=='map'||scrollY>hero.offsetHeight*.55;cv.style.opacity=area==='whole'&&scrollY>hero.offsetHeight*.55?.35:1}
+
+const draw={
+magnet(){
+  const g=W<700?26:32,R=Math.max(190,Math.min(W,H)*.42);c.lineCap='round';
+  for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g){
+    const dx=P.x-x,dy=P.y-y,d=Math.hypot(dx,dy),n=Math.max(0,1-d/R),an=Math.atan2(dy,dx),l=3+n*11;
+    const k=n*n;c.strokeStyle=`rgb(${207-189*k|0},${215-151*k|0},${243-19*k|0})`;c.lineWidth=1.6+n*3;
+    const ox=-Math.cos(an)*n*9,oy=-Math.sin(an)*n*9;
+    c.beginPath();c.moveTo(x+ox-Math.cos(an)*l,y+oy-Math.sin(an)*l);c.lineTo(x+ox+Math.cos(an)*l,y+oy+Math.sin(an)*l);c.stroke()}
+},
+map(t){
+  let best=null,bd=95;
+  for(const n of nodes){
+    const dx=P.x-n.hx,dy=P.y-n.hy,d=Math.hypot(dx,dy)||1,pull=Math.max(0,1-d/230)*.24;
+    const gx=n.hx+dx*pull+Math.sin(t/1700+n.p)*5,gy=n.hy+dy*pull+Math.cos(t/1900+n.p)*5;
+    n.x+=(gx-n.x)*.1;n.y+=(gy-n.y)*.1;n.d=Math.hypot(P.x-n.x,P.y-n.y);if(n.d<bd){bd=n.d;best=n}}
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const m=nodes[i],n=nodes[j],same=m.k===n.k;if(!same&&(j-i)%7)continue;
+    const near=Math.max(0,1-Math.min(m.d,n.d)/210);
+    c.strokeStyle=`rgba(176,212,190,${(same?.11:.03)+near*(same?.2:.08)})`;c.lineWidth=1;
+    c.beginPath();c.moveTo(m.x,m.y);c.lineTo(n.x,n.y);c.stroke()}
+  for(const n of nodes){const near=Math.max(0,1-n.d/190);c.fillStyle=`rgba(${127+50*near|0},${179+30*near|0},${164+16*near|0},${.38+near*.3})`;c.beginPath();c.arc(n.x,n.y,n.r+near*3,0,7);c.fill()}
+  for(const n of nodes){n.e.style.transform=`translate(${n.x}px,${n.y}px)`;n.e.style.zIndex=n===best?1:0}
+  const on=best&&scrollY<hero.offsetHeight*.55;tip.style.opacity=on?1:0;tip.style.pointerEvents=on?'auto':'none';
+  if(on){tip.textContent=best.t;tip.href=site+best.u+'/';const q=cv.getBoundingClientRect(),w=tip.offsetWidth;
+    tip.style.transform=`translate(${Math.max(8,Math.min(W-w-8,best.x-w/2))}px,${Math.max(8,best.y+q.top-54)}px)`}
+},
+ripple(){
+  for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++){const i=y*cols+x;b[i]=((a[i-1]+a[i+1]+a[i-cols]+a[i+cols])/2-b[i])*.972}
+  [a,b]=[b,a];
+  for(let y=1;y<rows-1;y++){let e=0;c.beginPath();
+    for(let x=0;x<cols;x++){const h=a[y*cols+x];e=Math.max(e,Math.abs(h));const px=(x-1)*SX,py=(y-.5)*SY-h;x?c.lineTo(px,py):c.moveTo(px,py)}
+    const k=Math.min(1,e/22);c.strokeStyle=`rgb(${226+29*k|0},${78+165*k|0},${42+194*k|0})`;c.lineWidth=1.4+k*1.2;c.stroke()}
+}};
+function push(x,y,f){const i=Math.round(x/SX)+1,j=Math.round(y/SY);
+  for(let m=-2;m<3;m++)for(let n=-2;n<3;n++){const q=i+m,r=j+n;if(q>0&&r>0&&q<cols-1&&r<rows-1)a[r*cols+q]+=f*Math.exp(-(m*m+n*n)/2.5)}}
+function frame(t){
+  raf=0;const idle=t-P.last>(v==='map'?6000:2600);
+  if(idle){P.tx=W*(.64+.26*Math.sin(t/2300));P.ty=H*(.5+.3*Math.sin(t/1500))}
+  const ox=P.x,oy=P.y;P.x+=(P.tx-P.x)*(idle?.03:.2);P.y+=(P.ty-P.y)*(idle?.03:.2);
+  if(v==='ripple'){const sp=Math.hypot(P.x-ox,P.y-oy);if(sp>.4)push(P.x,P.y,Math.min(11,2+sp*.55))}
+  c.clearRect(0,0,W,H);draw[v](t);
+  if(!still)raf=requestAnimationFrame(frame);
+}
+function start(){
+  cancelAnimationFrame(raf);
+  if(still){P.x=P.tx=W*.72;P.y=P.ty=H*.45;P.last=1e12;if(v==='ripple'){push(P.x,P.y,60);for(let i=0;i<14;i++){c.clearRect(0,0,W,H);draw.ripple()}}else{c.clearRect(0,0,W,H);draw[v](0)}}
+  else raf=requestAnimationFrame(frame);
+  $('play').hidden=!still;
+}
+const hold=()=>{P.tx=P.x;P.ty=P.y;P.last=performance.now()};
+function move(x,y){const r=cv.getBoundingClientRect();P.tx=x-r.left;P.ty=y-r.top;P.last=performance.now()}
+addEventListener('pointermove',e=>e.target===tip?hold():move(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>{if(e.target===tip)return hold();if(e.target.closest('nav')||still)return;move(e.clientX,e.clientY);if(v==='ripple')push(P.tx,P.ty,34)},{passive:true});
+addEventListener('touchmove',e=>e.target===tip?hold():move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+addEventListener('scroll',dim,{passive:true});
+function set(){
+  document.body.dataset.v=v;cv.classList.toggle('whole',area==='whole');links.classList.toggle('whole',area==='whole');
+  document.querySelectorAll('nav [data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));
+  document.querySelectorAll('nav [data-a]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===area));
+  size();if(!P.x){P.x=P.tx=W*.72;P.y=P.ty=H*.5}start();
+}
+function hash(){const h=location.hash.slice(1);if(draw[h])v=h;set()}
+$('designs').onclick=e=>{const n=e.target.dataset.v;if(n){v=n;history.replaceState(null,'','#'+n);scrollTo(0,0);set()}};
+$('areas').onclick=e=>{const n=e.target.dataset.a;if(n){area=n;set()}};
+$('play').onclick=()=>{still=false;P.last=-1e9;start()};
+addEventListener('hashchange',hash);
+let ow=0,oh=0;const ro=new ResizeObserver(()=>{const w=document.documentElement.clientWidth,h=hero.offsetHeight;if(w!==ow||h!==oh){ow=w;oh=h;size();if(still)start()}});ro.observe(hero);
+hash();
+// fonts load last so a slow download never blocks the page
+const fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;800&family=Space+Grotesk:wght@500;600&display=swap';document.head.append(fl);
+}
+</script>
+</body></html>
