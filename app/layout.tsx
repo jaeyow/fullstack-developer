@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <footer className="deep relative z-2">
           <div className="wrap flex flex-wrap gap-x-7 gap-y-1 py-8 text-[15px] text-soft">
-            <span className="mr-auto py-2">Jose Reyes, Sydney</span>
+            <span className="mr-auto py-2">J.O. Reyes, Sydney</span>
             {social.map(({ label, href }) => (
               <a key={href} href={href} rel="me noopener" className="py-2 hover:text-link">
                 {label}
