@@ -132,8 +132,7 @@ After a rollback Vercel **stops publishing new pushes**. They are still built, b
 seeing the version you went back to. So when you have pushed a fix:
 
 1. In **Deployments**, wait until the fix says **Ready**, and look at it there.
-2. Choose **Promote to Production** from its **⋯** menu (or **Undo Rollback** on the project page, and
-   pick it). This ends the rollback.
+2. Choose **Promote to Production** from its **⋯** menu. This ends the rollback.
 3. Check that the fix shows on https://fullstackdeveloper.tips. Later pushes publish by themselves
    again.
 
