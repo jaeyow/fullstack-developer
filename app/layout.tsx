@@ -2,7 +2,8 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, Inter } from "next/font/google";
 import Link from "next/link";
-import { nav, site, social } from "@/lib/site";
+import { SiteNav } from "@/components/site-nav";
+import { site, social } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -39,13 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="mr-auto py-2 font-head text-lg font-semibold">
               {site.name}
             </Link>
-            <nav aria-label="Main" className="flex flex-wrap gap-x-6.5">
-              {nav.map(({ label, href }) => (
-                <Link key={href} href={href} className="py-2 hover:text-link">
-                  {label}
-                </Link>
-              ))}
-            </nav>
+            <SiteNav />
           </div>
         </header>
         <main id="main" className="grow">
