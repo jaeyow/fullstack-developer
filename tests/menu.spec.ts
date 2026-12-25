@@ -49,7 +49,7 @@ test.describe("the menu", () => {
 
     await button(page).click();
     await expect(links(page)).toHaveCount(7);
-    await page.locator("header").getByRole("link", { name: "Full Stack Developer Tips" }).tap();
+    await page.locator("header").getByRole("link", { name: /developer tips/i }).tap();
     await expect(links(page)).toHaveCount(0);
   });
 });
