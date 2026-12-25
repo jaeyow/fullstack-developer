@@ -140,7 +140,7 @@ I wanted to explore NextJS to see what the fuss was all about. There is a reason
 
 For this post, we wanted to check out the pre-rendering options that NextJS offers. From static generation, which NextJS does automatically for all pages.
 
-To server side rendering - no more will React be just a front end framework. NextJS has smartly merged NodeJs seamlessly so that we are NOW working on React Full Stack. How awesome is that, although there is a bit of mind shift there I do admit.
+To server side rendering - no more will React be just a front end framework. NextJS has smartly merged NodeJs seamlessly so that we are NOW working on React Fullstack. How awesome is that, although there is a bit of mind shift there I do admit.
 
 Lastly, we have covered client side rendering, which because it is still a React app after all, is still available as an option for us. 
 

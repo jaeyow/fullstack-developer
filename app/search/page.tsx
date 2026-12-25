@@ -5,7 +5,7 @@ import { SearchBox } from "@/components/search-box";
 export const metadata: Metadata = {
   title: "Search",
   description:
-    "Search every post of Full Stack Developer Tips — titles, tags and full text, right in your browser.",
+    "Search every post of Fullstack Developer Tips — titles, tags and full text, right in your browser.",
   alternates: { canonical: "/search/" },
 };
 

@@ -6,7 +6,7 @@ import { renderSections } from "@/lib/markdown";
 export const metadata: Metadata = {
   title: "Machine Learning Projects",
   description:
-    "Data science and machine learning projects by Jose Reyes: recommender systems, AutoML, image classification and race prediction, with the code for each.",
+    "Data science and machine learning projects by J.O. Reyes: recommender systems, AutoML, image classification and race prediction, with the code for each.",
   alternates: { canonical: "/machine-learning-projects/" },
 };
 

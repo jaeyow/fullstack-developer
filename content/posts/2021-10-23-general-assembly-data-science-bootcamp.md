@@ -49,7 +49,7 @@ It is a significant investment in time and $ however, skin in the game right? At
 
 ## What I want to get out of it
 
-I simply want to get to the end of this course having completed the capstone project to the best of my ability. I have full confidence that I can combine my full stack development knowledge with all that I would have learned in this course. I am particularly keen in developing exciting and engaging visualizations. I want to be able to tell a compelling story with technology and Data Science. 
+I simply want to get to the end of this course having completed the capstone project to the best of my ability. I have full confidence that I can combine my fullstack development knowledge with all that I would have learned in this course. I am particularly keen in developing exciting and engaging visualizations. I want to be able to tell a compelling story with technology and Data Science. 
  
 ## Week 1 - Introduction & Python, Terminal & Git
 

@@ -44,7 +44,7 @@ Taken together, these insights highlight the critical importance of developing a
 >It's not just about having a team of skilled machine learning experts; it also requires a team of experienced infrastructure engineers who can design, build, and maintain the supporting systems necessary for a machine learning system to function at scale.
 
 ## Part 2 - Taking it for a spin
-The second part of this article is taking Rekognition and Custom Labels for a spin. We build the application, including the frontend, backend and the CI/CD pipeline, all using [AWS Amplify](https://aws.amazon.com/amplify/). It really makes it quick to build full-stack apps that are secure, scalable and a pleasure to develop on. We won’t be delving too much with Amplify in the article, this post is all about machine learning after all. 
+The second part of this article is taking Rekognition and Custom Labels for a spin. We build the application, including the frontend, backend and the CI/CD pipeline, all using [AWS Amplify](https://aws.amazon.com/amplify/). It really makes it quick to build fullstack apps that are secure, scalable and a pleasure to develop on. We won’t be delving too much with Amplify in the article, this post is all about machine learning after all. 
 
 <img src="/images/accelerate-ml-application-development-in-aws/aws amplify logo.png">
 
@@ -60,7 +60,7 @@ We’ve built a web application that classifies images of fruits and vegetables.
 
 ### Accelerated application development
 
-Using **Rekognition** and **Custom Labels** freed up our time to also work on the web application and get it up and running in production in about 24 hours. A full-stack machine learning web application built and deployed to production in 24 hours, how’s that for productivity? As a business owner, I would rather pass on the complexities of the building and maintaining the ML system to an expert and free myself to do more important and exciting things.
+Using **Rekognition** and **Custom Labels** freed up our time to also work on the web application and get it up and running in production in about 24 hours. A fullstack machine learning web application built and deployed to production in 24 hours, how’s that for productivity? As a business owner, I would rather pass on the complexities of the building and maintaining the ML system to an expert and free myself to do more important and exciting things.
 
 ### Thoughts on Amazon Rekognition
 
@@ -143,7 +143,7 @@ def getCustomLabelsOfImage(model_arn, bucket_name, image):
 
 In this article, we have seen the [vast range of ML and AI services offered by AWS](https://aws.amazon.com/blogs/machine-learning/celebrate-over-20-years-of-ai-ml-at-innovation-day/), a spectrum of services designed to allow customers to focus on their core business goals. We have also discussed the challenges associated with building and operating a machine learning system in production, which requires significant expertise in ML and infrastructure.
 
-We took Rekognition and Custom Labels for a spin when we built a simple full stack web application and deployed it to production in 24 hours. 
+We took Rekognition and Custom Labels for a spin when we built a simple fullstack web application and deployed it to production in 24 hours. 
 
 For entrepreneurs looking to bring their products to market quickly, time to market is critical. With all these challenges, now is the perfect time to leverage the expertise of a giant like Amazon. By leaning on their expertise and allowing them to **handle the heavy lifting**, we can quickly bring our products to market without worrying about the complexities of building and managing these systems ourselves.
 
