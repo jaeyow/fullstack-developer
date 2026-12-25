@@ -34,7 +34,7 @@ export default function Home() {
             JR
           </span>
           <span>
-            J.O. Reyes, Sydney
+            JO Reyes, Sydney
             <br />
             AWS Community Builder
           </span>

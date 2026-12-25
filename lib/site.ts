@@ -24,7 +24,7 @@ export const social = [
 
 // The About page, from the old site's _config.yml.
 export const author = {
-  name: "J.O. Reyes",
+  name: "JO Reyes",
   bio: "Machine Learning ★ AWS Community Builder ★ Master of Data Science student @ UNSW ★ Author, fullstackdeveloper.tips ★ Connect with Me!",
   location: "Sydney, Australia",
   avatar: "/images/img_6136-small.jpg",
