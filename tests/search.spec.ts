@@ -40,6 +40,8 @@ test("the search survives the menu link and going back", async ({ page }) => {
   await page.goto("/search/");
   await box(page).pressSequentially("dynamodb");
   await shows(page, "dynamodb");
+  const button = page.getByRole("button", { name: "Menu" });
+  if (await button.isVisible()) await button.click();
   await menu.click();
   await shows(page, "dynamodb");
 
