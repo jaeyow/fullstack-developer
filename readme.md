@@ -9,6 +9,7 @@ Next.js site for Vercel. The approved design is in [docs/design.md](docs/design.
 npm install
 npm run dev     # http://localhost:3000
 npm run check   # types, lint, build, then every link, image and old address
+npm run test:browser  # the homepage in Chrome, at phone, tablet and desktop sizes
 ```
 
 ## Write a post
@@ -27,6 +28,8 @@ cover: /images/my-post/cover.jpg
 canonical_url: https://example.com/original/ # optional, when it was published elsewhere first
 ---
 ```
+
+The post also becomes a dot on the homepage's map, in the group of its `topic`.
 
 Images go in `public/images/`; write their address as `/images/...`. Scale them down to about
 1800 pixels wide first. Do not use commas in their names.

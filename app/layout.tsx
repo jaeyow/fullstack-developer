@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <header className="deep">
+        <header className="deep relative z-2">
           <div className="wrap flex flex-wrap items-center gap-x-6.5 gap-y-1 py-4 font-medium">
             <Link href="/" className="mr-auto py-2 font-head text-lg font-semibold">
               {site.name}
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="grow">
           {children}
         </main>
-        <footer className="deep">
+        <footer className="deep relative z-2">
           <div className="wrap flex flex-wrap gap-x-7 gap-y-1 py-8 text-[15px] text-soft">
             <span className="mr-auto py-2">Jose Reyes, Sydney</span>
             {social.map(({ label, href }) => (
