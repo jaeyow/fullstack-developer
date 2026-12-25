@@ -1,11 +1,35 @@
-**[Full Stack Developer Tips](https://jaeyow.github.io/fullstack-developer/)**
+# Full Stack Developer Tips
 
-To build and run the blog locally do the following:
-1. Using the terminal, navigate to the folder that contains `_config.yml`
-2. Then run the following command in the terminal:
+The source of [fullstackdeveloper.tips](https://fullstackdeveloper.tips): a statically generated
+Next.js site for Vercel. The approved design is in [docs/design.md](docs/design.md).
+
+## Run it
+
+```sh
+npm install
+npm run dev     # http://localhost:3000
+npm run check   # types, lint, build, then every link, image and old address
 ```
-docker run --rm --label=jekyll --volume=$(pwd):/srv/jekyll --platform linux/amd64 -it -p 4000:4000 jekyll/jekyll jekyll serve
+
+## Write a post
+
+Add `content/posts/YYYY-MM-DD-the-address.md`. It is served at `/the-address/`.
+
+```yaml
+---
+title: "The title"
+excerpt: "One or two sentences for the lists and for search engines."
+date: 2026-01-31
+modified: 2026-02-01 # optional
+tags: ["AWS", "Serverless"]
+topic: AWS # one of the topics in lib/site.ts
+cover: /images/my-post/cover.jpg
+canonical_url: https://example.com/original/ # optional, when it was published elsewhere first
+---
 ```
-3. With your browser, navigate to `http://0.0.0.0:4000/`
-4. Using Docker, you will not need to fiddle with Ruby dependencies ever!
-5. **Profit!!!**
+
+Images go in `public/images/`; write their address as `/images/...`. Scale them down to about
+1800 pixels wide first. Do not use commas in their names.
+
+Files in `content/drafts/` never appear on the site. To publish one, move it to `content/posts/` and
+replace `draft: true` with a `topic`.

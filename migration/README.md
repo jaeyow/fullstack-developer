@@ -17,3 +17,8 @@ curl -sSf https://fullstackdeveloper.tips/sitemap.xml |
   sed -E 's#</?loc>##g; s#^https?://[^/]+##; s#^$#/#' |
   LC_ALL=C sort -u > migration/legacy-urls.txt
 ```
+
+`legacy-images.txt` lists every file the old site served under `/images/`.
+Other sites may link to them, so they keep their addresses too.
+
+`npm run check` tests the built site against both lists.

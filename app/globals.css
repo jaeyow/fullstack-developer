@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f6fbf8, #0a211e);
+  --ink: light-dark(#12302c, #e4f0e9);
+  --soft: light-dark(#4a6861, #a9c9bf);
+  --line: light-dark(#cfe0d8, #23504a);
+  --link: light-dark(#0b6455, #d8f26e);
+  --card: light-dark(#e6f1eb, #103530);
+  --card-hover: light-dark(#d8e8df, #17473f);
+}
+
+/* The mockup's deep green, whatever the device's setting. */
+.deep {
+  color-scheme: dark;
+  --paper: #062a27;
+  --ink: #f0faf4;
+  --soft: #a9c9bf;
+  --line: #23504a;
+  --link: #d8f26e;
+  --card: #0d3a35;
+  --card-hover: #15504a;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-head: var(--font-familjen), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: #062a27;
+    scroll-padding-top: 24px;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: max(5vw, 18px);
+  }
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 10;
+    padding: 10px 16px;
+    background: #d8f26e;
+    color: #062a27;
+  }
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+  .card-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  }
+  /* The cover sits half on the green band, half on the page. */
+  .cover-band {
+    background: linear-gradient(#062a27 50%, transparent 50%);
+  }
+  .reading {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding: 48px max(5vw, 18px) 64px;
+  }
+  .reading > * {
+    min-width: 0;
+  }
+  @media (width >= 64rem) {
+    .reading {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 720px);
+      gap: clamp(48px, 7vw, 112px);
+      align-items: start;
+    }
+    /* Without a table of contents the text keeps its column. */
+    .reading > :only-child {
+      grid-column: 2;
+    }
+  }
+}
+
+@layer components {
+  .prose {
+    max-width: 720px;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .prose > :first-child {
+    margin-top: 0;
+  }
+  .prose :is(p, ul, ol, blockquote, figure, .code-block, .table-scroll) {
+    margin-block: 1.25em;
+  }
+  .prose :is(h2, h3, h4) {
+    font-family: var(--font-head);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .prose h2 {
+    font-size: 30px;
+    margin-block: 1.8em 0.6em;
+  }
+  .prose h3 {
+    font-size: 23px;
+    margin-block: 1.7em 0.5em;
+  }
+  .prose h4 {
+    font-size: 19px;
+    margin-block: 1.6em 0.5em;
+  }
+  .prose a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .prose a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .prose :is(ul, ol) {
+    padding-left: 1.4em;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose li {
+    margin-block: 0.4em;
+  }
+  .prose li::marker {
+    color: var(--soft);
+  }
+  .prose blockquote {
+    padding: 0.1em 1.4em;
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .prose hr {
+    margin-block: 2.5em;
+    border-color: var(--line);
+  }
+  .prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .prose figcaption {
+    margin-top: 0.7em;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--soft);
+  }
+  .prose :not(pre) > code {
+    padding: 0.12em 0.35em;
+    border-radius: 5px;
+    background: var(--card);
+    font-size: 0.87em;
+  }
+  .prose .table-scroll {
+    overflow-x: auto;
+  }
+  .prose table {
+    width: 100%;
+    font-size: 16px;
+    border-collapse: collapse;
+  }
+  .prose :is(th, td) {
+    padding: 0.6em 0.9em 0.6em 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .code-block {
+    position: relative;
+  }
+  .code-block pre {
+    overflow-x: auto;
+    padding: 48px 20px 20px;
+    /* The highlighter sets its own background inline. */
+    background: light-dark(#fff, #061815) !important;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    tab-size: 2;
+  }
+  .code-block button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: var(--card);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .code-block button:hover {
+    background: var(--card-hover);
+  }
+}
