@@ -1,3 +1,8 @@
+---
+# Keeps the old Jekyll site from publishing this file as a page.
+published: false
+---
+
 # Legacy URLs
 
 `legacy-urls.txt` lists the path of every URL in the sitemap of the old Jekyll
