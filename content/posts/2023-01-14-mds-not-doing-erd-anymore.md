@@ -9,7 +9,7 @@ caption: "Photo credit: [**Unsplash**](https://unsplash.com)"
 ---
 
 ## Database Systems
-I started my [Master of Data Science coursework this month](/master-of-data-science-coursework/) and the first course in the program is all about **Database Systems**. Having been developing software as a full stack developer for many years now, there have been many instances where a feature I'm working on required a database to be designed and setup.
+I started my [Master of Data Science coursework this month](/master-of-data-science-coursework/) and the first course in the program is all about **Database Systems**. Having been developing software as a fullstack developer for many years now, there have been many instances where a feature I'm working on required a database to be designed and setup.
 
 ## Conceptual Design with ER Diagrams
 

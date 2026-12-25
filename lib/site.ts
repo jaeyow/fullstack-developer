@@ -1,8 +1,8 @@
 export const site = {
-  name: "Full Stack Developer Tips",
+  name: "Fullstack Developer Tips",
   url: "https://fullstackdeveloper.tips",
   description:
-    "Adventures of a full stack developer, from the front end to machine learning.",
+    "Adventures of a fullstack developer, from the front end to machine learning.",
 };
 
 // Add an entry here when its page exists: `npm run check` fails on dead links.

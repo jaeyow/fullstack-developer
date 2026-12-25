@@ -1,4 +1,4 @@
-# Full Stack Developer Tips
+# Fullstack Developer Tips
 
 The source of [fullstackdeveloper.tips](https://fullstackdeveloper.tips): a statically generated
 Next.js site for Vercel. The approved design is in [docs/design.md](docs/design.md), and how to go

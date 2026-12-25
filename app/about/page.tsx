@@ -7,7 +7,7 @@ import { author, social } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "J.O. Reyes — machine learning, AWS and full stack development in Sydney. Author of Full Stack Developer Tips.",
+    "J.O. Reyes — machine learning, AWS and fullstack development in Sydney. Author of Fullstack Developer Tips.",
   alternates: { canonical: "/about/" },
 };
 

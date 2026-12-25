@@ -6,7 +6,7 @@ import { posts, type Post } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Posts by year",
-  description: "Every post of Full Stack Developer Tips, grouped by the year it was published.",
+  description: "Every post of Fullstack Developer Tips, grouped by the year it was published.",
   alternates: { canonical: "/year-archive/" },
 };
 
