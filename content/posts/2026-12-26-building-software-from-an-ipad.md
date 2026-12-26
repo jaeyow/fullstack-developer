@@ -5,7 +5,7 @@ date: 2026-12-26
 tags: ["AI", "Coding Agents", "NextJS", "Vercel", "Jekyll", "DGX Spark"]
 topic: Front end
 cover: /images/ipad-rebuild/old-and-new.webp
-share_image: /images/ipad-rebuild/share.png
+share_image: /images/ipad-rebuild/surface-c-o9hnzq_ra-unsplash.jpg
 caption: "**Before**, on Jekyll → **After**, on Next.js"
 ---
 
@@ -119,3 +119,4 @@ For me though, the real test is in five years' time. When I read this post again
 - [Oh My Pi](https://omp.sh/)
 - [Qwen4 35B A3B for the DGX Spark](https://mia-ai.net/models/Qwen4-35B-FP8-DGX-Spark), by Mia's AI Lab
 - [Matt Pocock's skills](https://github.com/mattpocock/skills), where the question and answer part comes from
+- [The suitcase photo](https://unsplash.com/photos/an-overhead-view-of-a-person-packing-a-suitcase-C-o9HNzQ_rA) shown when this post is shared, by Surface on Unsplash
