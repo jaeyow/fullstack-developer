@@ -36,6 +36,7 @@ tags: ["AWS", "Serverless"]
 topic: AWS # one of the topics in lib/site.ts
 cover: /images/my-post/cover.jpg
 caption: "Photo credit: [**Unsplash**](https://unsplash.com)" # optional, shown under the cover
+share_image: /images/my-post/share.png # optional, the picture LinkedIn shows; 1200 x 630, not animated
 canonical_url: https://example.com/original/ # optional, when it was published elsewhere first
 ---
 ```

@@ -41,6 +41,8 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
     const page = pages.find((entry) => entry.slug === slug);
     return { title: page?.title, alternates: { canonical } };
   }
+  const shareImage = post.shareImage ?? post.cover;
+  const { width, height } = await imageInfo(shareImage);
   return {
     title: post.title,
     description: post.excerpt,
@@ -53,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
       publishedTime: post.date,
       modifiedTime: post.modified,
       tags: post.tags,
-      images: [post.cover],
+      images: [{ url: shareImage, width, height, alt: post.title }],
     },
     twitter: { card: "summary_large_image" },
   };
