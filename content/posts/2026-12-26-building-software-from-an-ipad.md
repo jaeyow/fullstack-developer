@@ -5,6 +5,7 @@ date: 2026-12-26
 tags: ["AI", "Coding Agents", "NextJS", "Vercel", "Jekyll", "DGX Spark"]
 topic: Front end
 cover: /images/ipad-rebuild/old-and-new.webp
+share_image: /images/ipad-rebuild/share.png
 caption: "**Before**, on Jekyll → **After**, on Next.js"
 ---
 

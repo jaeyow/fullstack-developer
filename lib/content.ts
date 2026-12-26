@@ -19,6 +19,8 @@ export type Post = {
   cover: string;
   /** Shown under the cover image, as the old site's `header.caption` was. Markdown. */
   caption?: string;
+  /** The still picture shown when the post is shared; the cover when left out. */
+  shareImage?: string;
   canonicalUrl?: string;
   body: string;
   readingMinutes: number;
@@ -64,6 +66,7 @@ function loadPost({ file, data, body }: ReturnType<typeof readFolder>[number]): 
     topic: data.topic,
     cover: data.cover,
     caption: typeof data.caption === "string" ? data.caption : undefined,
+    shareImage: typeof data.share_image === "string" ? data.share_image : undefined,
     canonicalUrl: data.canonical_url,
     body,
     readingMinutes: Math.max(1, Math.round(countWords(body) / 200)),
